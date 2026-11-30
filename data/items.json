@@ -4054,6 +4054,29 @@
   "lore": "The powerful headpiece of a dead necromancer.",
   "notes": "Cannot dominate more than one unit at a time. If a new unit is dominated, the old one will die.\nCan also Dominate enemy lane creeps and summoned units.\nSelling Helm of the Dominator will cause dominated units to die."
  },
+ "helm_of_the_hivemind": {
+  "id": 1911,
+  "key": "helm_of_the_hivemind",
+  "name": "Helm of the Hivemind",
+  "kind": "neutral",
+  "cost": 0,
+  "tier": 4,
+  "category": null,
+  "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/helm_of_the_hivemind.png",
+  "components": null,
+  "abilities": [
+   {
+    "type": "passive",
+    "title": "Brood Awakening",
+    "description": "Merge consciousness with an unknown monarch, gaining 120 cast range. Bonus cast range is increased by 80 and maximum health is decreased by 8% for every assimilated hero on both teams."
+   }
+  ],
+  "attrib": [],
+  "cooldown": null,
+  "manaCost": null,
+  "lore": "",
+  "notes": ""
+ },
  "helm_of_the_overlord": {
   "id": 635,
   "key": "helm_of_the_overlord",
