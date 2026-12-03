@@ -12970,7 +12970,7 @@
     "damageType": null,
     "piercesImmunity": true,
     "dispellable": null,
-    "cooldown": "100",
+    "cooldown": "80",
     "manaCost": "125 / 250 / 375",
     "values": [
      {

@@ -2719,6 +2719,39 @@
   "lore": "",
   "notes": ""
  },
+ "enhancement_hulking": {
+  "id": 1866,
+  "key": "enhancement_hulking",
+  "name": "Hulking",
+  "kind": "enchantment",
+  "cost": 0,
+  "tier": null,
+  "category": null,
+  "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/enhancement_hulking.png",
+  "components": null,
+  "abilities": [],
+  "attrib": [
+   {
+    "key": "max_health",
+    "display": "+ {value}% Health",
+    "value": "5"
+   },
+   {
+    "key": "max_health_regen",
+    "display": "+ {value}% Max Health Regen",
+    "value": "1.5"
+   },
+   {
+    "key": "attack_speed",
+    "display": "- {value}% Attack Speed",
+    "value": "-30"
+   }
+  ],
+  "cooldown": null,
+  "manaCost": null,
+  "lore": "",
+  "notes": ""
+ },
  "enhancement_keen_eyed": {
   "id": 1595,
   "key": "enhancement_keen_eyed",
@@ -5124,6 +5157,29 @@
   "cooldown": 24,
   "manaCost": 75,
   "lore": "An enchanted hammer forged of metals discovered in the ruins of a village destroyed by a great star storm.",
+  "notes": ""
+ },
+ "mind_breaker": {
+  "id": 309,
+  "key": "mind_breaker",
+  "name": "Mind Breaker",
+  "kind": "neutral",
+  "cost": 0,
+  "tier": 4,
+  "category": null,
+  "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/mind_breaker.png",
+  "components": null,
+  "abilities": [
+   {
+    "type": "passive",
+    "title": "Silence Strike",
+    "description": "The next attack silences the hit enemy for 2 seconds."
+   }
+  ],
+  "attrib": [],
+  "cooldown": 14,
+  "manaCost": null,
+  "lore": "A bewitching blade of indeterminate form capable of piercing the psyche of even the most willful foe.",
   "notes": ""
  },
  "minotaur_horn": {
