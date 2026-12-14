@@ -24,7 +24,11 @@ export function bbcodeToMarkdown(src: string): string {
     const url = (a || b).trim();
     return url ? `\n\n![](${url})\n\n` : "";
   });
-  s = s.replace(/\[url=["']?([^\]"']+)["']?\]([\s\S]*?)\[\/url\]/gi, "[$2]($1)");
+  s = s.replace(/\[url=["']?([^\]"']+)["']?\]([\s\S]*?)\[\/url\]/gi, (_, url: string, text: string) => {
+    // Холбоостой зураг: [img]-ийн нэмсэн хоосон мөрүүд холбоосыг эвдэхгүйн тулд нэг мөрөнд бичнэ.
+    const t = text.trim();
+    return /^!\[[^\]]*\]\([^)]*\)$/.test(t) ? `\n\n[${t}](${url})\n\n` : `[${text}](${url})`;
+  });
   s = s.replace(/\[previewyoutube=([^;\]]+)[^\]]*\]\s*\[\/previewyoutube\]/gi, "\n\n[YouTube](https://www.youtube.com/watch?v=$1)\n\n");
   s = s.replace(/\[h1\]([\s\S]*?)\[\/h1\]/gi, "\n\n## $1\n\n");
   s = s.replace(/\[h2\]([\s\S]*?)\[\/h2\]/gi, "\n\n## $1\n\n");

@@ -171,8 +171,8 @@ export default async function PatchView({ version }: { version: string }) {
           ))}
         </div>
         <p className="mt-5 text-xs text-muted">
-          Монгол орчуулгыг Google Translate-ээр автоматаар хийсэн тул алдаа байж болно — &quot;English&quot; товчоор эх
-          хувийг харна уу.{" "}
+          Тоглоомын нэр томьёог (item, чадварын нэр г.м.) англиар нь үлдээсэн. Эргэлзээтэй зүйл байвал &quot;English&quot;
+          товчоор эх хувийг харна уу.{" "}
           <a
             href={`https://www.dota2.com/patches/${patch.patch}`}
             target="_blank"
