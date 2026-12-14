@@ -89,16 +89,16 @@ async function HeroDetail({ slug }: { slug: string }) {
           className="lg:min-h-[460px]"
           tabs={[
             { key: "counter", label: "Counter heroes", content: heroList(losesTo, `${hero.name}-ийн эсрэг сонгоход сайн`) },
-            { key: "good", label: "Good against", content: heroList(beats, `${hero.name} эдгээрийг ялдаг`) },
+            { key: "good", label: "Ялдаг", content: heroList(beats, `${hero.name} эдгээрийг ялдаг`) },
             {
               key: "similar",
-              label: "Similar heroes",
+              label: "Төстэй",
               content: heroList(
                 content.similar.map((sl) => ({ slug: sl })),
                 "Ижил үүрэгтэй, ойролцоо тоглодог баатрууд",
               ),
             },
-            { key: "synergy", label: "Synergy", content: heroList(synergy, `${hero.name}-тэй сайн хамтардаг`) },
+            { key: "synergy", label: "Хамтрах", content: heroList(synergy, `${hero.name}-тэй сайн хамтардаг`) },
           ]}
         />
         <Tabs

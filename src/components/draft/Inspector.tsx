@@ -23,7 +23,7 @@ type Props = {
 type InfoTab = "counter" | "synergy" | "items";
 const TABS: [InfoTab, string][] = [
   ["counter", "Counter"],
-  ["synergy", "Synergy"],
+  ["synergy", "Хамтрал"],
   ["items", "Item"],
 ];
 
@@ -125,7 +125,7 @@ export default function Inspector({ data, hero, allies, enemies, taken, indexOf,
         <div className="pt-3">
           {tab === "counter" && (
             <div className="grid grid-cols-2 gap-3">
-              <Section title="Good against" hint={`${h.name} эдгээрийг ялдаг`}>
+              <Section title="Ялдаг баатрууд" hint={`${h.name} эдгээрийг ялдаг`}>
                 {list(beats)}
               </Section>
               <Section title="Counter heroes" hint={`${h.name}-ийн эсрэг сонгоход сайн`}>
@@ -136,10 +136,10 @@ export default function Inspector({ data, hero, allies, enemies, taken, indexOf,
 
           {tab === "synergy" && (
             <div className="grid grid-cols-2 gap-3">
-              <Section title="Synergy" hint={`${h.name}-тэй сайн хамтардаг`}>
+              <Section title="Хамтрах баатрууд" hint={`${h.name}-тэй сайн хамтардаг`}>
                 {list(synergy)}
               </Section>
-              <Section title="Similar heroes" hint="Ижил үүрэгтэй">
+              <Section title="Төстэй баатрууд" hint="Ижил үүрэгтэй">
                 {list(similar.map((s) => ({ hero: s })))}
               </Section>
             </div>
