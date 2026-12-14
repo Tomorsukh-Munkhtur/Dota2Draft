@@ -6,8 +6,11 @@ import path from "node:path";
 const EXPLORER = "https://api.opendota.com/api/explorer";
 const TARGET = Number(process.env.MATCHES ?? 400_000);
 const PAGE = 20_000;
+// OpenDota хязгаарт (429) хүрвэл энэ хэмжээнээс дээш цуглуулсан тоглолтоороо тооцоолж хадгална.
+const MIN_MATCHES = Number(process.env.MIN_MATCHES ?? 100_000);
 // Цөөн тоглолттой хосын үр дүнг 0 руу татах жин (Bayesian shrinkage).
 const PRIOR = 60;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const heroes = JSON.parse(await readFile(path.resolve("data/heroes.json"), "utf8"));
 const ids = heroes.map((h) => h.id);
@@ -19,9 +22,12 @@ async function query(sql, attempt = 1) {
   const res = await fetch(url, { signal: AbortSignal.timeout(120_000) });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.err) {
-    if (attempt < 4) {
-      console.warn(`  дахин оролдож байна (${attempt}): ${body.err ?? res.status}`);
-      await new Promise((r) => setTimeout(r, 3000 * attempt));
+    if (attempt < 6) {
+      // 429 (хэт олон хүсэлт) бол Retry-After-ийг, байхгүй бол 20с, 40с, … хүлээнэ.
+      const retryAfter = Number(res.headers.get("retry-after"));
+      const wait = res.status === 429 ? (retryAfter > 0 ? retryAfter * 1000 : 20_000 * attempt) : 3000 * attempt;
+      console.warn(`  дахин оролдож байна (${attempt}, ${wait / 1000}с хүлээнэ): ${body.err ?? res.status}`);
+      await sleep(wait);
       return query(sql, attempt + 1);
     }
     throw new Error(`explorer: ${body.err ?? res.status}`);
@@ -43,11 +49,18 @@ let minTime = Infinity;
 let maxTime = 0;
 
 while (total < TARGET) {
-  const rows = await query(
-    `SELECT match_id, start_time, radiant_win, radiant_team, dire_team FROM public_matches
-     WHERE match_id < ${cursor} AND lobby_type = 7 AND game_mode = 22
-     ORDER BY match_id DESC LIMIT ${PAGE}`,
-  );
+  let rows;
+  try {
+    rows = await query(
+      `SELECT match_id, start_time, radiant_win, radiant_team, dire_team FROM public_matches
+       WHERE match_id < ${cursor} AND lobby_type = 7 AND game_mode = 22
+       ORDER BY match_id DESC LIMIT ${PAGE}`,
+    );
+  } catch (e) {
+    if (total < MIN_MATCHES) throw e;
+    console.warn(`  ${e.message} — цуглуулсан ${total} тоглолтоороо тооцоолно.`);
+    break;
+  }
   if (!rows.length) break;
   for (const m of rows) {
     const rad = (m.radiant_team ?? []).map((id) => indexOf.get(id));
@@ -79,7 +92,7 @@ while (total < TARGET) {
   }
   cursor = Number(rows[rows.length - 1].match_id);
   console.log(`  ${total} тоглолт (${new Date(minTime * 1000).toISOString().slice(0, 10)} хүртэл)`);
-  await new Promise((r) => setTimeout(r, 1500));
+  await sleep(3000);
 }
 
 const round = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;

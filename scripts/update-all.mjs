@@ -34,5 +34,11 @@ function gameDataAge() {
 }
 
 run("update-game-data.mjs", force || gameDataAge() > GAME_DATA_MAX_AGE_MS ? [] : ["--if-new-patch"]);
-if (force || matchupsAge() > MATCHUPS_MAX_AGE_MS) run("fetch-matchups.mjs");
-else console.log("Статистик 24 цагаас шинэ — алгаслаа.");
+if (force || matchupsAge() > MATCHUPS_MAX_AGE_MS) {
+  // Статистик татаж чадаагүй ч (жишээ нь OpenDota-гийн 429) шинэчилсэн баатар, item-ийн өгөгдөл хадгалагдах ёстой.
+  try {
+    run("fetch-matchups.mjs");
+  } catch {
+    console.log("::warning::Статистик (OpenDota) татаж чадсангүй — хуучныг нь үлдээлээ. Тоглоомын өгөгдөл хадгалагдана.");
+  }
+} else console.log("Статистик 24 цагаас шинэ — алгаслаа.");

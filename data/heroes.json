@@ -294,6 +294,40 @@
   }
  },
  {
+  "id": 150,
+  "slug": "bex",
+  "name": "Bex & Bogg",
+  "attr": "int",
+  "attackType": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Durable",
+   "Pusher",
+   "Initiator"
+  ],
+  "complexity": 2,
+  "img": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bex.png",
+  "icon": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/icons/bex.png",
+  "cmEnabled": true,
+  "stats": {
+   "str": 20,
+   "agi": 18,
+   "int": 26,
+   "strGain": 2.4,
+   "agiGain": 2.2,
+   "intGain": 3.6,
+   "health": 600,
+   "mana": 387,
+   "armor": 2,
+   "attackMin": 47,
+   "attackMax": 51,
+   "attackRange": 600,
+   "moveSpeed": 295,
+   "attackRate": 1.7
+  }
+ },
+ {
   "id": 4,
   "slug": "bloodseeker",
   "name": "Bloodseeker",
